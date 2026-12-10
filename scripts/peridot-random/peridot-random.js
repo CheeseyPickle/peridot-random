@@ -1108,9 +1108,13 @@ function peridotRandom(lst) {
 function addToList(name) {
   var id = getPlayerIdFromName(name, "return-null");
   if (id === null) return;
+  if (id === Number(kolmafia.myId())) {
+    kolmafia.print("You can't peridot yourself :P");
+    return;
+  }
   var lst = getPeridotList();
   kolmafia.print("Adding ".concat(name, "..."));
-  if (!(id in lst)) {
+  if (!lst.includes(id)) {
     lst.push(id);
     kolmafia.setProperty(listPropName, lst.toString());
   }
@@ -1121,7 +1125,7 @@ function removeFromList(name) {
   if (id === null) return;
   var lst = getPeridotList();
   kolmafia.print("Removing ".concat(name, "..."));
-  if (id in lst) {
+  if (lst.includes(id)) {
     lst.splice(lst.indexOf(id), 1);
     kolmafia.setProperty(listPropName, lst.toString());
   }
