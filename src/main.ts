@@ -1,4 +1,4 @@
-import { print, getProperty, setProperty, cliExecute } from "kolmafia";
+import { print, getProperty, setProperty, cliExecute, myId } from "kolmafia";
 import { get, getPlayerIdFromName, getPlayerNameFromId, PeridotOfPeril } from "libram";
 
 const listPropName = "cheesey_random_peridot_list";
@@ -65,10 +65,14 @@ function peridotRandom(lst: number[]): void {
 function addToList(name: string): void {
   const id = getPlayerIdFromName(name, "return-null");
   if (id === null) return;
+  if (id === Number(myId())) {
+    print("You can't peridot yourself :P")
+    return;
+  }
   const lst = getPeridotList();
 
   print(`Adding ${name}...`);
-  if (!(id in lst)) {
+  if (!lst.includes(id)) {
     lst.push(id);
     setProperty(listPropName, lst.toString());
   }
@@ -82,7 +86,7 @@ function removeFromList(name: string): void {
   const lst = getPeridotList();
 
   print(`Removing ${name}...`);
-  if (id in lst) {
+  if (lst.includes(id)) {
     lst.splice(lst.indexOf(id), 1);
     setProperty(listPropName, lst.toString());
   }
