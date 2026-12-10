@@ -63,7 +63,8 @@ function peridotRandom(lst: number[]): void {
 }
 
 function addToList(name: string): void {
-  const id = getPlayerIdFromName(name);
+  const id = getPlayerIdFromName(name, "return-null");
+  if (id === null) return;
   const lst = getPeridotList();
 
   print(`Adding ${name}...`);
@@ -76,7 +77,8 @@ function addToList(name: string): void {
 }
 
 function removeFromList(name: string): void {
-  const id = getPlayerIdFromName(name);
+  const id = getPlayerIdFromName(name, "return-null");
+  if (id === null) return;
   const lst = getPeridotList();
 
   print(`Removing ${name}...`);
