@@ -1,4 +1,4 @@
-import { print, getProperty, setProperty, cliExecute, myId } from "kolmafia";
+import { print, getProperty, setProperty, cliExecute, myId, printHtml } from "kolmafia";
 import { get, getPlayerIdFromName, getPlayerNameFromId, PeridotOfPeril } from "libram";
 
 const listPropName = "cheesey_random_peridot_list";
@@ -100,10 +100,10 @@ function printList(lst: number[], sortList = false): void {
     .filter((v) => v !== null);
 
   if (sortList) {
-    nameList.sort();
+    nameList.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
   }
 
-  print("Current list of Peridotable people:");
+  print("Current list of people to Peridot:");
   for (let i = 0; i < nameList.length; i++) {
     print(nameList[i]);
   }
@@ -111,14 +111,13 @@ function printList(lst: number[], sortList = false): void {
 
 function printHelp(): void {
   print("This script automatically sends fruit to people using the Peridot of Peril");
-  print();
-  print("Usage:");
-  print("\tperidot-random - randomly peridots people off of your list of people to Peridot");
-  print("\tperidot-random add [playername] - adds a player to your list of people to Peridot");
-  print(
-    "\tperidot-random remove [playername] - removes a player to your list of people to Peridot",
+  printHtml(
+    "<p>Usage:<br>" +
+      "peridot-random - randomly Perils people off of your list of people to Peridot <br>" +
+      "peridot-random a[dd] <i>playername</i> - adds a player to your list of people to Peridot<br>" +
+      "peridot-random r[emove] <i>playername</i> - removes a player from your list of people to Peridot<br>" +
+      "peridot-random p[rint] - prints your list of people to Peridot</p>",
   );
-  print("\tperidot-random print - prints your list of people to Peridot");
 }
 
 function shuffleArray<T>(array: readonly T[]): T[] {

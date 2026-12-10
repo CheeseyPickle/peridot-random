@@ -1,25 +1,14 @@
 # peridot-random
 
-Peridot random people you know
+This script is a script for the game Kingdom of Loathing which Peridots random people you know.
 
-# Development
-
-First turn your TypeScript files into something KoLmafia can understand by running
-
-```bash
-yarn run build
+To install, run   
+```
+git checkout https://github.com/CheeseyPickle/peridot-random release
+```   
+To use the script, type the following into CLI
+```
+peridot-random help
 ```
 
-Then you can automatically create symlinks to your built files by running
-
-```bash
-yarn run install-mafia
-```
-
-When you're developing you can have your files automatically rebuild by keeping
-
-```bash
-yarn run watch
-```
-
-running in the background. If you've already built symlinks, your up-to-date script can be run instantly by entering `peridot-random` into the KoLmafia CLI.
+In order for this to work, you need a Peridot of Peril.

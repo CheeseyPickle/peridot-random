@@ -8,7 +8,7 @@ const watch = process.argv.includes("--watch") || process.argv.includes("-w");
 
 const baseSettings = {
   output: {
-    dir: "dist/scripts/peridot-random",
+    dir: "dist/scripts",
     format: "cjs",
     exports: "auto",
     chunkFileNames: "_[name].js",
