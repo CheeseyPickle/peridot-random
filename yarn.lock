@@ -3129,6 +3129,7 @@ __metadata:
     libram: "npm:^0.11.44"
     prettier: "npm:^3.8.1"
     rollup: "npm:^4.57.1"
+    tslib: "npm:^2.9.1"
     typescript: "npm:^5.9.3"
     typescript-eslint: "npm:^8.56.0"
   languageName: unknown
@@ -3478,6 +3479,13 @@ __metadata:
   peerDependencies:
     typescript: ">=4.8.4"
   checksum: 10c0/767849383c114e7f1971fa976b20e73ac28fd0c70d8d65c0004790bf4d8f89888c7e4cf6d5949f9c1beae9bc3c64835bef77bbe27fddf45a3c7b60cebcf85c8c
+  languageName: node
+  linkType: hard
+
+"tslib@npm:^2.9.1":
+  version: 2.9.1
+  resolution: "tslib@npm:2.9.1"
+  checksum: 10c0/8ff46e7a4d19fa62c23483c89cf5ccc3906e742ef6e6d60bd3826b686143b300b4f6f04161cc1cf31a6b11fe70e1058ae4d4e4a108b5c68326d469684736a83c
   languageName: node
   linkType: hard
 
