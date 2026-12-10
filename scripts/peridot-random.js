@@ -1135,21 +1135,18 @@ function printList(lst) {
   var sortList = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
   var nameList = lst.map(id => getPlayerNameFromId(id, "return-null")).filter(v => v !== null);
   if (sortList) {
-    nameList.sort();
+    nameList.sort((a, b) => a.localeCompare(b, undefined, {
+      sensitivity: "base"
+    }));
   }
-  kolmafia.print("Current list of Peridotable people:");
+  kolmafia.print("Current list of people to Peridot:");
   for (var i = 0; i < nameList.length; i++) {
     kolmafia.print(nameList[i]);
   }
 }
 function printHelp() {
   kolmafia.print("This script automatically sends fruit to people using the Peridot of Peril");
-  kolmafia.print();
-  kolmafia.print("Usage:");
-  kolmafia.print("\tperidot-random - randomly peridots people off of your list of people to Peridot");
-  kolmafia.print("\tperidot-random add [playername] - adds a player to your list of people to Peridot");
-  kolmafia.print("\tperidot-random remove [playername] - removes a player to your list of people to Peridot");
-  kolmafia.print("\tperidot-random print - prints your list of people to Peridot");
+  kolmafia.printHtml("<p>Usage:<br>" + "peridot-random - randomly Perils people off of your list of people to Peridot <br>" + "peridot-random a[dd] <i>playername</i> - adds a player to your list of people to Peridot<br>" + "peridot-random r[emove] <i>playername</i> - removes a player from your list of people to Peridot<br>" + "peridot-random p[rint] - prints your list of people to Peridot</p>");
 }
 function shuffleArray(array) {
   var result = _toConsumableArray(array);
