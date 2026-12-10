@@ -1106,7 +1106,8 @@ function peridotRandom(lst) {
   }
 }
 function addToList(name) {
-  var id = getPlayerIdFromName(name);
+  var id = getPlayerIdFromName(name, "return-null");
+  if (id === null) return;
   var lst = getPeridotList();
   kolmafia.print("Adding ".concat(name, "..."));
   if (!(id in lst)) {
@@ -1116,7 +1117,8 @@ function addToList(name) {
   printList(getPeridotList(), true);
 }
 function removeFromList(name) {
-  var id = getPlayerIdFromName(name);
+  var id = getPlayerIdFromName(name, "return-null");
+  if (id === null) return;
   var lst = getPeridotList();
   kolmafia.print("Removing ".concat(name, "..."));
   if (id in lst) {
