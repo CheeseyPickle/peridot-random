@@ -66,7 +66,7 @@ function addToList(name: string): void {
   const id = getPlayerIdFromName(name, "return-null");
   if (id === null) return;
   if (id === Number(myId())) {
-    print("You can't peridot yourself :P")
+    print("You can't peridot yourself :P");
     return;
   }
   const lst = getPeridotList();
