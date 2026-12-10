@@ -27,7 +27,9 @@ function getPeridotList(): number[] {
     return [];
   }
 
-  return getProperty(listPropName).split(",").map((v) => Number(v));
+  return getProperty(listPropName)
+    .split(",")
+    .map((v) => Number(v));
 }
 
 function peridotRandom(lst: number[]): void {
@@ -40,8 +42,10 @@ function peridotRandom(lst: number[]): void {
     print("Set some people to peridot first!");
     return;
   }
-  
-  const nameList = lst.map((id) => getPlayerNameFromId(id, "return-null")).filter((v) => v !== null);
+
+  const nameList = lst
+    .map((id) => getPlayerNameFromId(id, "return-null"))
+    .filter((v) => v !== null);
   const shuffled = shuffleArray(nameList);
 
   let shuffleIndex = 0;
@@ -52,11 +56,13 @@ function peridotRandom(lst: number[]): void {
   }
 
   if (get("_perilsForeseen") < 3) {
-    print("Huh, looks like not many people are out of Ronin currently. Maybe add more people to your list?");
+    print(
+      "Huh, looks like not many people are out of Ronin currently. Maybe add more people to your list?",
+    );
   }
 }
 
-function addToList(name : string): void {
+function addToList(name: string): void {
   const id = getPlayerIdFromName(name);
   const lst = getPeridotList();
 
@@ -69,7 +75,7 @@ function addToList(name : string): void {
   printList(getPeridotList(), true);
 }
 
-function removeFromList(name : string): void {
+function removeFromList(name: string): void {
   const id = getPlayerIdFromName(name);
   const lst = getPeridotList();
 
@@ -78,18 +84,20 @@ function removeFromList(name : string): void {
     lst.splice(lst.indexOf(id), 1);
     setProperty(listPropName, lst.toString());
   }
-  
+
   printList(getPeridotList(), true);
 }
 
 function printList(lst: number[], sortList = false): void {
-  const nameList = lst.map((id) => getPlayerNameFromId(id, "return-null")).filter((v) => v !== null);
+  const nameList = lst
+    .map((id) => getPlayerNameFromId(id, "return-null"))
+    .filter((v) => v !== null);
 
   if (sortList) {
     nameList.sort();
   }
 
-  print("Current list of Peridotable people:")
+  print("Current list of Peridotable people:");
   for (let i = 0; i < nameList.length; i++) {
     print(nameList[i]);
   }
@@ -101,7 +109,9 @@ function printHelp(): void {
   print("Usage:");
   print("\tperidot-random - randomly peridots people off of your list of people to Peridot");
   print("\tperidot-random add [playername] - adds a player to your list of people to Peridot");
-  print("\tperidot-random remove [playername] - removes a player to your list of people to Peridot");
+  print(
+    "\tperidot-random remove [playername] - removes a player to your list of people to Peridot",
+  );
   print("\tperidot-random print - prints your list of people to Peridot");
 }
 
