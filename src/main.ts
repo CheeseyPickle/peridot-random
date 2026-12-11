@@ -43,15 +43,13 @@ function peridotRandom(lst: number[]): void {
     return;
   }
 
-  const nameList = lst
-    .map((id) => getPlayerNameFromId(id, "return-null"))
-    .filter((v) => v !== null);
-  const shuffled = shuffleArray(nameList);
+  const shuffled = shuffleArray(lst);
 
   let shuffleIndex = 0;
   while (get("_perilsForeseen") < 3) {
     if (shuffleIndex >= shuffled.length) break;
-    cliExecute(`throw Peridot of Peril at ${shuffled[shuffleIndex]}`);
+    const name = getPlayerNameFromId(shuffled[shuffleIndex], "return-null");
+    if (name !== null) cliExecute(`throw Peridot of Peril at ${name}`);
     shuffleIndex += 1;
   }
 
