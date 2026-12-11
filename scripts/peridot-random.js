@@ -1093,12 +1093,12 @@ function peridotRandom(lst) {
     kolmafia.print("Set some people to peridot first!");
     return;
   }
-  var nameList = lst.map(id => getPlayerNameFromId(id, "return-null")).filter(v => v !== null);
-  var shuffled = shuffleArray(nameList);
+  var shuffled = shuffleArray(lst);
   var shuffleIndex = 0;
   while (get("_perilsForeseen") < 3) {
     if (shuffleIndex >= shuffled.length) break;
-    kolmafia.cliExecute("throw Peridot of Peril at ".concat(shuffled[shuffleIndex]));
+    var name = getPlayerNameFromId(shuffled[shuffleIndex], "return-null");
+    if (name !== null) kolmafia.cliExecute("throw Peridot of Peril at ".concat(name));
     shuffleIndex += 1;
   }
   if (get("_perilsForeseen") < 3) {
